@@ -2,6 +2,19 @@
 
 All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-link-validator** skill.
 
+## [0.2.1] - 2026-12-01
+
+### Added
+
+- **Apple CDN AASA checks** — fetches `app-site-association.cdn-apple.com` and compares to origin (`aasa.cdn.fetch`, `aasa.cdn.sync`)
+- Pipe-friendly runners: `run-diagnose.mjs` (package) and `scripts/diagnose.mjs` (monorepo root)
+- Root/package `npm run diagnose` scripts
+
+### Notes
+
+- Explains stale CDN, missing cache (404), and origin vs CDN mismatches
+- Same engine in web app, CLI, and skill after `sync:package`
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
@@ -17,4 +30,5 @@ All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-li
 - Same diagnostic engine as Deep Link Doctor web app (`src/engine`)
 - No bundled public API URL; optional self-hosted Next.js app
 
+[0.2.1]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.1
 [0.2.0]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.0

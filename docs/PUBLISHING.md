@@ -34,6 +34,6 @@ npm publish --access public
 ## Post-publish smoke test
 
 ```bash
-npx deeplink-doctor-cli@latest install --yes
-npx deeplink-doctor-cli@latest diagnose example.com --json | head
+npx --yes deeplink-doctor-cli@latest diagnose example.com --json \
+  | jq '[.results[] | select(.id | startswith("aasa.cdn"))]'
 ```

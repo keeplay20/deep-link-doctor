@@ -10,6 +10,13 @@ npx deeplink-doctor-cli install
 npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 ```
 
+Pipe to `jq` without npm noise:
+
+```bash
+node run-diagnose.mjs links.example.com --json | jq '.results[]'
+# or: npm run diagnose -s -- links.example.com --json | jq '.results[]'
+```
+
 ## Commands
 
 | Command | Description |
@@ -17,7 +24,7 @@ npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 | `install` | Copy skill into `.cursor/skills/deep-link-validator/` |
 | `update` | Refresh skill files; skips customized files |
 | `version` | Show npm package and installed skill versions |
-| `diagnose` | Run infra checks (AASA, assetlinks, DNS, redirects) |
+| `diagnose` | Run infra checks (AASA + Apple CDN, assetlinks, DNS, redirects) |
 
 npm package name: **`deeplink-doctor-cli`** (unscoped; avoids collision with `deeplink-doctor` on npm).
 

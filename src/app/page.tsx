@@ -128,7 +128,7 @@ export default function Home() {
             Links open your website instead of your app? Enter your domain and we&apos;ll show exactly what is broken and how to fix it.
           </motion.p>
           <motion.ul variants={rise} className="mt-4 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-300">
-            {["Checks apple-app-site-association", "Checks assetlinks.json", "Detects bad redirects"].map((t) => (
+            {["Checks apple-app-site-association", "Compares Apple CDN AASA", "Checks assetlinks.json", "Detects bad redirects"].map((t) => (
               <li key={t} className="max-w-full rounded-full border border-slate-200 bg-white/70 px-3 py-1 dark:border-slate-700 dark:bg-slate-800/60">{t}</li>
             ))}
           </motion.ul>
