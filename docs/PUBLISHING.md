@@ -1,47 +1,39 @@
-# Publishing `deep-link-doctor` to npm
+# Publishing `deeplink-doctor-cli` to npm
 
-**Do not publish until consumer fixture tests pass locally.**
+## Package name
+
+Publish as **`deeplink-doctor-cli`** from `packages/deep-link-doctor/` (folder name unchanged).
+
+Do **not** publish from the repo root (`private: true`).
 
 ## Preconditions
 
-- npm account with access to the `deep-link-doctor` package name (verify availability)
+- npm account with 2FA for publish
 - Node 18+
-- Clean git tree; `npm run sync:package -- --check` passes
-- `npm run build:package` succeeds
-- `npm run test:package` succeeds
-- `npm run test` and `npm run build` (web app) succeed
+- `npm run sync:package` then `npm run build:package` and `npm run test:package`
+- Root `npm test` and `npm run build` succeed
 
-## Build the publishable tarball
+## Dry-run
 
 ```bash
 npm ci
 npm run sync:package
 npm run build:package
-npm pack --workspace=deep-link-doctor --dry-run
-cd packages/deep-link-doctor && npm pack --dry-run
+npm pack --dry-run -w deeplink-doctor-cli
 ```
 
-Inspect the file list: only `dist/`, `skill/`, `README.md`, and `package.json` — no Next.js, no `.env`.
+Confirm tarball includes `bin/deeplink-doctor-cli.js`, `dist/`, `skill/`, and **no** `src/app/`.
 
-## Version bump
-
-1. Update `packages/deep-link-doctor/package.json` `version` (semver).
-2. Run sync so skill docs match if needed.
-3. Tag `v0.x.x` matching the package version.
-
-## Publish (when ready)
+## Publish
 
 ```bash
 cd packages/deep-link-doctor
 npm publish --access public
 ```
 
-Enable [npm provenance](https://docs.npmjs.com/generating-provenance-statements) in CI when you automate releases.
-
 ## Post-publish smoke test
 
 ```bash
-cd /tmp/expo-fixture
-npx deep-link-doctor@latest install --yes
-npx deep-link-doctor@latest diagnose example.com --json | head
+npx deeplink-doctor-cli@latest install --yes
+npx deeplink-doctor-cli@latest diagnose example.com --json | head
 ```

@@ -44,7 +44,7 @@ Copy this checklist and track progress:
 **Preferred (npm CLI — no repo clone):**
 
 ```bash
-npx deep-link-doctor diagnose <domain> \
+npx deeplink-doctor-cli diagnose <domain> \
   --ios TEAMID.com.example.app \
   --package com.example.app \
   --sha256 AA:BB:... \
@@ -58,7 +58,7 @@ npx deep-link-doctor diagnose <domain> \
 .cursor/skills/deep-link-validator/scripts/diagnose.sh <domain> --path /product/1 --json
 ```
 
-Install the skill once: `npx deep-link-doctor install`.
+Install the skill once: `npx deeplink-doctor-cli install`.
 
 **Hosted API** — only if **you** deploy the Next.js app (no default public URL). See [API-HOSTING.md](API-HOSTING.md). Set `DEEPLINK_DOCTOR_API_URL` and use `scripts/diagnose.sh` (API mode) or curl `POST /api/diagnose`.
 

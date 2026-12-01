@@ -16,8 +16,8 @@
     "cli": "tsx src/cli/index.ts",
     "sync:package": "node scripts/sync-package-assets.mjs",
     "sync:package:check": "node scripts/sync-package-assets.mjs --check",
-    "build:package": "npm run build -w deep-link-doctor",
-    "test:package": "npm run test -w deep-link-doctor"
+    "build:package": "npm run build -w deeplink-doctor-cli",
+    "test:package": "npm run test -w deeplink-doctor-cli"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

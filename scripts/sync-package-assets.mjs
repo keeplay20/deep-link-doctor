@@ -93,8 +93,17 @@ for (const spec of SYNC) {
     continue;
   }
   if (CHECK) {
-    const src = fingerprintTree(spec.from, spec.ignore ?? new Set());
-    const dst = existsSync(spec.to) ? fingerprintTree(spec.to, spec.ignore ?? new Set()) : {};
+    let src = fingerprintTree(spec.from, spec.ignore ?? new Set());
+    let dst = existsSync(spec.to) ? fingerprintTree(spec.to, spec.ignore ?? new Set()) : {};
+    if (spec.label === "engine") {
+      const tmp = join(PKG, ".sync-check-engine");
+      if (existsSync(tmp)) rmSync(tmp, { recursive: true, force: true });
+      mkdirSync(tmp, { recursive: true });
+      cpSync(spec.from, tmp, { recursive: true });
+      patchEngineEsmImports(tmp);
+      src = fingerprintTree(tmp, spec.ignore ?? new Set());
+      rmSync(tmp, { recursive: true, force: true });
+    }
     const drift = diffFingerprints(src, dst);
     if (drift.length) {
       console.error(`[drift] ${spec.label}: ${drift.length} file(s) out of sync. Run: npm run sync:package`);

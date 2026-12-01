@@ -21,14 +21,14 @@ The skill does **not** replace on-device QA (cached AASA, OEM browsers, deferred
 From your mobile app repository:
 
 ```bash
-npx deep-link-doctor install
+npx deeplink-doctor-cli install
 ```
 
 This writes `.cursor/skills/deep-link-validator/` and a version manifest. Commit that folder so the team shares the same skill.
 
 ```bash
-npx deep-link-doctor update    # refresh; preserves customized files
-npx deep-link-doctor version   # show installed vs npm version
+npx deeplink-doctor-cli update    # refresh; preserves customized files
+npx deeplink-doctor-cli version   # show installed vs npm version
 ```
 
 ### Option B — Copy from Deep Link Doctor repo
@@ -49,7 +49,7 @@ Pick one:
 ### 1. Local CLI (default)
 
 ```bash
-npx deep-link-doctor diagnose example.com --path /offer --json
+npx deeplink-doctor-cli diagnose example.com --path /offer --json
 ```
 
 No clone required. Uses the same engine as the Deep Link Doctor web app.

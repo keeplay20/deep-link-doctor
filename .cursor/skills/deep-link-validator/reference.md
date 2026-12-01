@@ -51,7 +51,7 @@ CLI exit code: `0` when diagnosis completes; `2` on tool/validation errors. Use 
 |----------|---------|
 | `DEEPLINK_DOCTOR_API_URL` | Optional: **your** deployment or `http://localhost:3000` (no default public URL) |
 
-Primary CLI: `npx deep-link-doctor diagnose …` (see installed `scripts/diagnose.sh`).
+Primary CLI: `npx deeplink-doctor-cli diagnose …` (see installed `scripts/diagnose.sh`).
 
 ## App scan (`scripts/app-scan.mjs`)
 

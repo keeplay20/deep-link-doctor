@@ -11,9 +11,9 @@
 
 | Item | Status |
 |------|--------|
-| Claim `deep-link-doctor` name on npm | **TODO** |
-| Publish dry-run from clean CI | **TODO** (local dry-run passes) |
-| Post-publish: `npx deep-link-doctor@latest install` on real app | **TODO** after publish |
+| Publish `deeplink-doctor-cli` on npm | **Ready to retry** (renamed from `deep-link-doctor`) |
+| `bin` via `bin/deeplink-doctor-cli.js` | **Fixed** |
+| Post-publish: `npx deeplink-doctor-cli@latest install` on real app | **TODO** after publish |
 | npm provenance / trusted publishing | **Optional** |
 | Phase 2 engine (manifest/router) | **Roadmap** |
 | Global skill install / Claude Code | **v2** |

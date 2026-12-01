@@ -18,8 +18,8 @@ Deploy to Vercel by importing the repo. No database required.
 In your **mobile app repo**:
 
 ```bash
-npx deep-link-doctor install
-npx deep-link-doctor diagnose links.example.com --path /offer --json
+npx deeplink-doctor-cli install
+npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 ```
 
 Docs: [.cursor/skills/deep-link-validator/INSTALL.md](.cursor/skills/deep-link-validator/INSTALL.md) · Publishing: [docs/PUBLISHING.md](docs/PUBLISHING.md) · Package: [packages/deep-link-doctor](packages/deep-link-doctor).
