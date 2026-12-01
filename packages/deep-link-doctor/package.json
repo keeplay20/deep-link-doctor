@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "deeplink-doctor-cli": "./bin/deeplink-doctor-cli.js"
+    "deeplink-doctor-cli": "bin/deeplink-doctor-cli.js"
   },
   "files": [
     "bin",
