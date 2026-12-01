@@ -1,0 +1,49 @@
+import { diagnose } from "../../engine/index.js";
+
+const icon = { pass: "✔", fail: "✖", warn: "!", info: "i" } as const;
+
+export async function runDiagnose(argv: string[]): Promise<number> {
+  const get = (k: string) => {
+    const i = argv.indexOf(`--${k}`);
+    return i >= 0 ? argv[i + 1] : undefined;
+  };
+  const all = (k: string) => argv.flatMap((a, i) => (a === `--${k}` ? [argv[i + 1]] : []));
+
+  const domain = argv.find((a) => !a.startsWith("--") && argv[argv.indexOf(a) - 1]?.startsWith("--") !== true);
+  if (!domain) {
+    console.error(
+      "Usage: deep-link-doctor diagnose <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json] [--exit-nonzero-on-fail]",
+    );
+    return 2;
+  }
+
+  const exitOnFail = argv.includes("--exit-nonzero-on-fail");
+  try {
+    const report = await diagnose(
+      {
+        domain,
+        iosAppId: get("ios"),
+        androidPackage: get("package"),
+        androidFingerprints: all("sha256"),
+        paths: all("path"),
+      },
+      { allowPrivate: argv.includes("--allow-private") },
+    );
+
+    if (argv.includes("--json")) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      for (const c of report.results) {
+        console.log(`${icon[c.status]} [${c.module}] ${c.title}: ${c.message}`);
+        if (c.evidence) console.log("    " + c.evidence.split("\n").join("\n    "));
+        if (c.fix && c.status !== "pass") console.log("    Fix: " + c.fix);
+      }
+      console.log(`\n${report.summary.pass} passed, ${report.summary.fail} failed, ${report.summary.warn} warnings`);
+    }
+
+    return exitOnFail && report.summary.fail > 0 ? 1 : 0;
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : String(e));
+    return 2;
+  }
+}

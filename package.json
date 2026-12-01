@@ -4,13 +4,20 @@
   "private": true,
   "license": "MIT",
   "description": "Open-source mobile deep link configuration & health diagnostics",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "cli": "tsx src/cli/index.ts"
+    "cli": "tsx src/cli/index.ts",
+    "sync:package": "node scripts/sync-package-assets.mjs",
+    "sync:package:check": "node scripts/sync-package-assets.mjs --check",
+    "build:package": "npm run build -w deep-link-doctor",
+    "test:package": "npm run test -w deep-link-doctor"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

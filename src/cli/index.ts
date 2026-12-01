@@ -6,10 +6,13 @@ const all = (k: string) => args.flatMap((a, i) => (a === `--${k}` ? [args[i + 1]
 
 const domain = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1]?.startsWith("--") !== true);
 if (!domain) {
-  console.error("Usage: deeplink-doctor <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-/path]... [--json]");
+  console.error(
+    "Usage: deeplink-doctor <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-/path]... [--json] [--exit-nonzero-on-fail]",
+  );
   process.exit(2);
 }
 const icon = { pass: "✔", fail: "✖", warn: "!", info: "i" } as const;
+const exitOnFail = args.includes("--exit-nonzero-on-fail");
 diagnose({ domain, iosAppId: get("ios"), androidPackage: get("package"), androidFingerprints: all("sha256"), paths: all("path") },
   { allowPrivate: args.includes("--allow-private") })
   .then((r) => {
@@ -22,6 +25,8 @@ diagnose({ domain, iosAppId: get("ios"), androidPackage: get("package"), android
       }
       console.log(`\n${r.summary.pass} passed, ${r.summary.fail} failed, ${r.summary.warn} warnings`);
     }
-    process.exit(r.summary.fail ? 1 : 0);
+    // Broken deep-link checks are successful diagnosis output, not tool failure.
+    const code = exitOnFail && r.summary.fail > 0 ? 1 : 0;
+    process.exit(code);
   })
   .catch((e) => { console.error(e.message ?? e); process.exit(2); });

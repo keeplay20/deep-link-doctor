@@ -1,5 +1,8 @@
 node_modules
 .next
+packages/deep-link-doctor/engine
+packages/deep-link-doctor/dist
+packages/deep-link-doctor/skill
 *.tsbuildinfo
 next-env.d.ts
 video/

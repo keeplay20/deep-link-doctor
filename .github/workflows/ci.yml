@@ -8,6 +8,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm run sync:package
+      - run: npm run sync:package:check
+      - run: npm run build:package
+      - run: npm run test:package
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm pack --dry-run -w deep-link-doctor
