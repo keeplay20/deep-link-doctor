@@ -5,7 +5,7 @@ import { checkAndroid } from "./android";
 import { checkRedirects } from "./redirects";
 
 export * from "./types";
-export { analyzeAasa, evaluatePath } from "./ios";
+export { analyzeAasa, aasaJsonEquivalent, appleCdnAasaUrl, buildAppleCdnChecks, evaluatePath } from "./ios";
 export { analyzeAssetLinks } from "./android";
 export { normalizeFingerprint, globMatch } from "./match";
 export { parseCampaignEntry, campaignHostsMatch } from "./campaign";

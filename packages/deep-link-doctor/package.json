@@ -1,6 +1,6 @@
 {
   "name": "deeplink-doctor-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Install the deep-link-validator Cursor skill and run mobile deep link diagnostics from the CLI",
   "license": "MIT",
   "type": "module",
@@ -21,6 +21,7 @@
     "build": "tsc -p tsconfig.json",
     "pretest": "node ../../scripts/sync-package-assets.mjs",
     "test": "vitest run",
+    "diagnose": "node run-diagnose.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

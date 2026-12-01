@@ -15,7 +15,7 @@ Deploy to Vercel by importing the repo. No database required.
 
 ## Install for mobile teams (npm)
 
-Published on npm as **[`deeplink-doctor-cli`](https://www.npmjs.com/package/deeplink-doctor-cli)** (v0.2.0). Use this in **your app repo**, not in this monorepo root.
+Published on npm as **[`deeplink-doctor-cli`](https://www.npmjs.com/package/deeplink-doctor-cli)** (v0.2.1). Use this in **your app repo**, not in this monorepo root.
 
 ```bash
 cd your-mobile-app
@@ -30,7 +30,7 @@ npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 | `npx deeplink-doctor-cli update` | Refresh skill files (keeps local customizations) |
 | `npx deeplink-doctor-cli version` | Installed skill vs npm version |
 
-**Team guide:** [docs/TEAM-GUIDE.md](docs/TEAM-GUIDE.md) · **Release notes:** [docs/RELEASE-v0.2.0.md](docs/RELEASE-v0.2.0.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Team guide:** [docs/TEAM-GUIDE.md](docs/TEAM-GUIDE.md) · **Release notes:** [docs/RELEASE-v0.2.1.md](docs/RELEASE-v0.2.1.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 **Skill install (copy):** [.cursor/skills/deep-link-validator/INSTALL.md](.cursor/skills/deep-link-validator/INSTALL.md)  
 **Maintainers (publish):** [docs/PUBLISHING.md](docs/PUBLISHING.md) · Package source: [packages/deep-link-doctor](packages/deep-link-doctor)

@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "cli": "tsx src/cli/index.ts",
+    "diagnose": "node scripts/diagnose.mjs",
     "sync:package": "node scripts/sync-package-assets.mjs",
     "sync:package:check": "node scripts/sync-package-assets.mjs --check",
     "build:package": "npm run build -w deeplink-doctor-cli",

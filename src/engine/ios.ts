@@ -1,10 +1,140 @@
 import { z } from "zod";
-import { httpGet, errMsg } from "./net";
+import { httpGet, errMsg, type HttpResponse } from "./net";
 import { globMatch } from "./match";
 import { campaignHostsMatch } from "./campaign";
 import type { CheckResult, DiagnoseInput, Options } from "./types";
 
 const base = { module: "ios" as const };
+const APPLE_CDN_AASA = "https://app-site-association.cdn-apple.com/a/v1";
+
+/** Host used in associated domains → URL iOS uses for cached AASA. */
+export function appleCdnAasaUrl(domain: string): string {
+  const host = domain.split(":")[0]!.toLowerCase();
+  return `${APPLE_CDN_AASA}/${host}`;
+}
+
+/** Compare AASA bodies after JSON parse (whitespace-insensitive). */
+export function aasaJsonEquivalent(a: string, b: string): boolean {
+  try {
+    return JSON.stringify(JSON.parse(a)) === JSON.stringify(JSON.parse(b));
+  } catch {
+    return false;
+  }
+}
+
+type CdnFetch = { ok: true; res: HttpResponse } | { ok: false; error: unknown };
+
+async function safeGet(url: string, opts: Options): Promise<CdnFetch> {
+  try {
+    const res = await httpGet(url, { allowPrivate: opts.allowPrivate, timeoutMs: opts.timeoutMs });
+    return { ok: true, res };
+  } catch (e) {
+    return { ok: false, error: e };
+  }
+}
+
+/** Checks Apple's CDN copy against origin (devices use the CDN cache). */
+export function buildAppleCdnChecks(
+  cdnUrl: string,
+  cdn: CdnFetch,
+  originBody: string | undefined,
+  originFetchOk: boolean,
+): CheckResult[] {
+  const out: CheckResult[] = [];
+  if (!cdn.ok) {
+    out.push({
+      ...base,
+      id: "aasa.cdn.fetch",
+      title: "Apple CDN AASA",
+      status: "warn",
+      message: "Could not fetch AASA from Apple's CDN.",
+      evidence: `${cdnUrl}\n${errMsg(cdn.error)}`,
+      fix: "iOS reads AASA via app-site-association.cdn-apple.com. Verify the URL manually with curl; then re-run diagnostics.",
+    });
+    return out;
+  }
+  const { res } = cdn;
+  if (res.status === 404) {
+    out.push({
+      ...base,
+      id: "aasa.cdn.fetch",
+      title: "Apple CDN AASA",
+      status: "warn",
+      message: "No AASA cached on Apple's CDN for this host (HTTP 404).",
+      evidence: cdnUrl,
+      fix: originFetchOk
+        ? "Apple may not have crawled this host yet, or the hostname does not match applinks: in entitlements (www vs apex). Allow time after first deploy."
+        : "Fix origin AASA, then wait for Apple's CDN to refresh (often hours).",
+    });
+    if (originFetchOk) {
+      out.push({
+        ...base,
+        id: "aasa.cdn.sync",
+        title: "Origin vs Apple CDN",
+        status: "warn",
+        message: "Origin serves AASA but Apple's CDN has no copy yet.",
+        evidence: "Origin: HTTP 200\nCDN: HTTP 404",
+        fix: "Universal Links on device won't use your origin file until Apple caches it. Wait and re-test on a device after reinstalling the app.",
+      });
+    }
+    return out;
+  }
+  if (res.status !== 200) {
+    out.push({
+      ...base,
+      id: "aasa.cdn.fetch",
+      title: "Apple CDN AASA",
+      status: "warn",
+      message: `Apple CDN returned HTTP ${res.status}.`,
+      evidence: cdnUrl,
+    });
+    return out;
+  }
+  out.push({
+    ...base,
+    id: "aasa.cdn.fetch",
+    title: "Apple CDN AASA",
+    status: "pass",
+    message: "Fetched AASA from Apple's CDN (cached copy used by iOS).",
+    evidence: cdnUrl,
+  });
+
+  if (!originBody) {
+    if (!originFetchOk) {
+      out.push({
+        ...base,
+        id: "aasa.cdn.sync",
+        title: "Origin vs Apple CDN",
+        status: "warn",
+        message: "Origin AASA is broken or missing, but Apple still has a cached CDN copy.",
+        evidence: "Devices may open the app using the outdated CDN file until Apple refreshes it.",
+        fix: "Fix origin hosting first, then allow CDN propagation time. Compare CDN JSON to your intended AASA.",
+      });
+    }
+    return out;
+  }
+
+  if (aasaJsonEquivalent(originBody, res.body)) {
+    out.push({
+      ...base,
+      id: "aasa.cdn.sync",
+      title: "Origin vs Apple CDN",
+      status: "pass",
+      message: "Origin and Apple CDN AASA match.",
+    });
+  } else {
+    out.push({
+      ...base,
+      id: "aasa.cdn.sync",
+      title: "Origin vs Apple CDN",
+      status: "warn",
+      message: "Origin and Apple CDN AASA differ — devices may still use the older CDN copy.",
+      evidence: cdnUrl,
+      fix: "After fixing origin, Apple's CDN can take hours to update. Reinstall the app on a test device if behavior looks stale.",
+    });
+  }
+  return out;
+}
 
 const Component = z.object({
   "/": z.string().optional(),
@@ -123,26 +253,29 @@ export function analyzeAasa(body: string, input: DiagnoseInput): CheckResult[] {
 }
 
 export async function checkIos(input: DiagnoseInput, opts: Options): Promise<CheckResult[]> {
-  if (!input.iosAppId && input.paths.length === 0) {
-    // still check file presence
-  }
   const url = `https://${input.domain}/.well-known/apple-app-site-association`;
-  let res;
-  try {
-    res = await httpGet(url, { allowPrivate: opts.allowPrivate, timeoutMs: opts.timeoutMs });
-  } catch (e) {
-    return [{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
-      message: "Could not fetch the AASA file.", evidence: `${url}\n${errMsg(e)}` }];
+  const cdnUrl = appleCdnAasaUrl(input.domain);
+  const [originFetch, cdnFetch] = await Promise.all([safeGet(url, opts), safeGet(cdnUrl, opts)]);
+
+  const withCdn = (originChecks: CheckResult[], originBody?: string, originFetchOk = false) => [
+    ...originChecks,
+    ...buildAppleCdnChecks(cdnUrl, cdnFetch, originBody, originFetchOk),
+  ];
+
+  if (!originFetch.ok) {
+    return withCdn([{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
+      message: "Could not fetch the AASA file.", evidence: `${url}\n${errMsg(originFetch.error)}` }]);
   }
+  const res = originFetch.res;
   if (res.status >= 300 && res.status < 400) {
-    return [{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
+    return withCdn([{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
       message: `AASA request redirected (${res.status}).`, evidence: `${url} -> ${res.headers.location}`,
-      fix: "Apple's CDN does not follow redirects for the AASA file. Serve it directly at /.well-known/apple-app-site-association with HTTP 200." }];
+      fix: "Apple's CDN does not follow redirects for the AASA file. Serve it directly at /.well-known/apple-app-site-association with HTTP 200." }]);
   }
   if (res.status !== 200) {
-    return [{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
+    return withCdn([{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "fail",
       message: `Received HTTP ${res.status}.`, evidence: url,
-      fix: "Host the file at /.well-known/apple-app-site-association (no extension) and return 200." }];
+      fix: "Host the file at /.well-known/apple-app-site-association (no extension) and return 200." }]);
   }
   const out: CheckResult[] = [{ ...base, id: "aasa.fetch", title: "AASA reachable", status: "pass",
     message: "Fetched with HTTP 200 and no redirects.", evidence: url }];
@@ -154,5 +287,5 @@ export async function checkIos(input: DiagnoseInput, opts: Options): Promise<Che
         fix: "Serve the file with Content-Type: application/json." });
   if (res.truncated) out.push({ ...base, id: "aasa.size", title: "AASA size", status: "fail",
     message: "File exceeds the size limit.", fix: "Apple limits AASA to 128 KB." });
-  return [...out, ...analyzeAasa(res.body, input)];
+  return withCdn([...out, ...analyzeAasa(res.body, input)], res.body, true);
 }

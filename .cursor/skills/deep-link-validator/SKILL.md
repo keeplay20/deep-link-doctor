@@ -64,7 +64,7 @@ Install the skill once: `npx deeplink-doctor-cli install`.
 
 Parse the JSON `Report`: `summary`, `results[]` with `module`, `status`, `message`, `evidence`, `fix`.
 
-**Modules:** `domain` (DNS/TLS), `redirects`, `ios` (AASA), `android` (assetlinks).
+**Modules:** `domain` (DNS/TLS), `redirects`, `ios` (AASA + Apple CDN vs origin), `android` (assetlinks).
 
 Treat `fail` first, then `warn`, then `info` (often “provide App ID to continue”).
 
@@ -77,6 +77,11 @@ Always include these in the report (replace `DOMAIN` and `PATH`):
 curl -sS -D- -o /tmp/aasa.json \
   "https://DOMAIN/.well-known/apple-app-site-association"
 jq . /tmp/aasa.json 2>/dev/null || head -c 500 /tmp/aasa.json
+
+# Apple CDN copy (what iOS caches — CLI compares this to origin)
+curl -sS -D- -o /tmp/aasa-cdn.json \
+  "https://app-site-association.cdn-apple.com/a/v1/DOMAIN"
+jq . /tmp/aasa-cdn.json 2>/dev/null || head -c 500 /tmp/aasa-cdn.json
 
 # Legacy AASA path (some CDNs)
 curl -sS -D- -o /dev/null \

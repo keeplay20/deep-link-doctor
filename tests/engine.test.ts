@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   analyzeAasa,
   analyzeAssetLinks,
+  aasaJsonEquivalent,
+  appleCdnAasaUrl,
+  buildAppleCdnChecks,
   evaluatePath,
   normalizeFingerprint,
   InputSchema,
@@ -16,6 +19,59 @@ describe("fingerprints", () => {
   it("normalizes formats", () => {
     expect(normalizeFingerprint(FP.replace(/:/g, "").toLowerCase())).toBe(FP);
     expect(normalizeFingerprint("abc")).toBeNull();
+  });
+});
+
+describe("Apple CDN AASA", () => {
+  it("builds CDN URL from domain", () => {
+    expect(appleCdnAasaUrl("Example.com")).toBe(
+      "https://app-site-association.cdn-apple.com/a/v1/example.com",
+    );
+    expect(appleCdnAasaUrl("links.example.com:443")).toBe(
+      "https://app-site-association.cdn-apple.com/a/v1/links.example.com",
+    );
+  });
+
+  it("compares JSON semantics", () => {
+    expect(aasaJsonEquivalent('{"a":1}', '{ "a" : 1 }')).toBe(true);
+    expect(aasaJsonEquivalent('{"a":1}', '{"a":2}')).toBe(false);
+    expect(aasaJsonEquivalent("not json", "{}")).toBe(false);
+  });
+
+  const cdnUrl = appleCdnAasaUrl("example.com");
+  const body = JSON.stringify({ applinks: { details: [] } });
+
+  it("warns when CDN 404 but origin ok", () => {
+    const r = buildAppleCdnChecks(
+      cdnUrl,
+      { ok: true, res: { url: cdnUrl, status: 404, headers: {}, body: "Not Found", truncated: false } },
+      body,
+      true,
+    );
+    expect(status(r, "aasa.cdn.fetch")).toBe("warn");
+    expect(status(r, "aasa.cdn.sync")).toBe("warn");
+  });
+
+  it("passes when CDN matches origin", () => {
+    const r = buildAppleCdnChecks(
+      cdnUrl,
+      { ok: true, res: { url: cdnUrl, status: 200, headers: {}, body: `{\n${body.slice(1, -1)}\n}`, truncated: false } },
+      body,
+      true,
+    );
+    expect(status(r, "aasa.cdn.fetch")).toBe("pass");
+    expect(status(r, "aasa.cdn.sync")).toBe("pass");
+  });
+
+  it("warns on stale CDN when content differs", () => {
+    const stale = JSON.stringify({ applinks: { details: [{ appIDs: ["OLD.bundle"] }] } });
+    const r = buildAppleCdnChecks(
+      cdnUrl,
+      { ok: true, res: { url: cdnUrl, status: 200, headers: {}, body: stale, truncated: false } },
+      body,
+      true,
+    );
+    expect(status(r, "aasa.cdn.sync")).toBe("warn");
   });
 });
 
