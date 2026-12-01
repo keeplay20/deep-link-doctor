@@ -21,6 +21,11 @@ npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 
 npm package name: **`deeplink-doctor-cli`** (unscoped; avoids collision with `deeplink-doctor` on npm).
 
+## Docs
+
+- [Team guide](../../docs/TEAM-GUIDE.md)
+- [Release v0.2.0](../../docs/RELEASE-v0.2.0.md)
+
 ## For maintainers
 
 See [../../docs/PUBLISHING.md](../../docs/PUBLISHING.md).

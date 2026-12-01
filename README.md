@@ -13,18 +13,29 @@ npm test
 ```
 Deploy to Vercel by importing the repo. No database required.
 
-## Cursor skill (npm)
+## Install for mobile teams (npm)
 
-In your **mobile app repo**:
+Published on npm as **[`deeplink-doctor-cli`](https://www.npmjs.com/package/deeplink-doctor-cli)** (v0.2.0). Use this in **your app repo**, not in this monorepo root.
 
 ```bash
-npx deeplink-doctor-cli install
+cd your-mobile-app
+npx --yes deeplink-doctor-cli install --yes
 npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
 ```
 
-Docs: [.cursor/skills/deep-link-validator/INSTALL.md](.cursor/skills/deep-link-validator/INSTALL.md) · Publishing: [docs/PUBLISHING.md](docs/PUBLISHING.md) · Package: [packages/deep-link-doctor](packages/deep-link-doctor).
+| Command | Purpose |
+|---------|---------|
+| `npx deeplink-doctor-cli install` | Install Cursor skill under `.cursor/skills/deep-link-validator/` |
+| `npx deeplink-doctor-cli diagnose <domain> --json` | Run the same engine as this web app (AASA, assetlinks, DNS, redirects) |
+| `npx deeplink-doctor-cli update` | Refresh skill files (keeps local customizations) |
+| `npx deeplink-doctor-cli version` | Installed skill vs npm version |
 
-**What you get:** structured investigations (AASA, assetlinks, redirects, DNS/TLS), copy-paste verification commands, searches of your app’s entitlements/manifest/routes, and a diagnostic report template—triggered when you describe a broken Universal Link or App Link in Cursor Agent chat.
+**Team guide:** [docs/TEAM-GUIDE.md](docs/TEAM-GUIDE.md) · **Release notes:** [docs/RELEASE-v0.2.0.md](docs/RELEASE-v0.2.0.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+
+**Skill install (copy):** [.cursor/skills/deep-link-validator/INSTALL.md](.cursor/skills/deep-link-validator/INSTALL.md)  
+**Maintainers (publish):** [docs/PUBLISHING.md](docs/PUBLISHING.md) · Package source: [packages/deep-link-doctor](packages/deep-link-doctor)
+
+In Cursor Agent chat, describe a broken Universal Link / App Link or say **“use deep-link-validator”**. Custom URL schemes (e.g. `myapp://`) are debugged on-device and via `app-scan.mjs`; use `diagnose` for `https://` hosts.
 
 ### Analytics (optional)
 PostHog is off until you set **private** env vars (never `NEXT_PUBLIC_*`). UI events go through `POST /api/analytics` so the key is not exposed to the browser.

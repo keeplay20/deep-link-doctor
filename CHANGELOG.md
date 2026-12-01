@@ -1,0 +1,20 @@
+# Changelog
+
+All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-link-validator** skill.
+
+## [0.2.0] - 2026-12-01
+
+### Added
+
+- npm package **`deeplink-doctor-cli`**: `install`, `update`, `version`, `diagnose`
+- Cursor skill bundle: full tree under `.cursor/skills/deep-link-validator/`
+- Manifest-based install/update with customization preservation
+- `app-scan.mjs` for Expo/RN repo heuristics
+- [Team usage guide](docs/TEAM-GUIDE.md) and [release notes](docs/RELEASE-v0.2.0.md)
+
+### Notes
+
+- Same diagnostic engine as Deep Link Doctor web app (`src/engine`)
+- No bundled public API URL; optional self-hosted Next.js app
+
+[0.2.0]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.0
