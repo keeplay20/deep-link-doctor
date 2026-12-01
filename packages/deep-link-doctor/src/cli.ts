@@ -6,10 +6,10 @@ import { runVersion } from "./commands/version.js";
 const [, , sub, ...rest] = process.argv;
 
 const USAGE = `Usage:
-  deep-link-doctor install [--cwd <dir>] [--yes] [--force]
-  deep-link-doctor update [--cwd <dir>] [--yes] [--force]
-  deep-link-doctor version [--cwd <dir>]
-  deep-link-doctor diagnose <domain> [options]
+  deeplink-doctor-cli install [--cwd <dir>] [--yes] [--force]
+  deeplink-doctor-cli update [--cwd <dir>] [--yes] [--force]
+  deeplink-doctor-cli version [--cwd <dir>]
+  deeplink-doctor-cli diagnose <domain> [options]
 `;
 
 async function main(): Promise<void> {

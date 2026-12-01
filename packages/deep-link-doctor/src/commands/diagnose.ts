@@ -12,7 +12,7 @@ export async function runDiagnose(argv: string[]): Promise<number> {
   const domain = argv.find((a) => !a.startsWith("--") && argv[argv.indexOf(a) - 1]?.startsWith("--") !== true);
   if (!domain) {
     console.error(
-      "Usage: deep-link-doctor diagnose <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json] [--exit-nonzero-on-fail]",
+      "Usage: deeplink-doctor-cli diagnose <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json] [--exit-nonzero-on-fail]",
     );
     return 2;
   }

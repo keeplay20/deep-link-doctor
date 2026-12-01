@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Published package root (contains skill/ and package.json name deep-link-doctor). */
+/** Published package root (contains skill/ and package.json name deeplink-doctor-cli). */
 export function packageRoot(): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   for (;;) {
@@ -10,13 +10,13 @@ export function packageRoot(): string {
     if (existsSync(pkgPath)) {
       try {
         const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { name?: string };
-        if (pkg.name === "deep-link-doctor") return dir;
+        if (pkg.name === "deeplink-doctor-cli") return dir;
       } catch {
         /* continue walking */
       }
     }
     const parent = dirname(dir);
-    if (parent === dir) throw new Error("Could not resolve deep-link-doctor package root");
+    if (parent === dir) throw new Error("Could not resolve deeplink-doctor-cli package root");
     dir = parent;
   }
 }

@@ -27,7 +27,7 @@ function printNextSteps(projectRoot: string): void {
   console.log(`  1. Open ${projectRoot} in Cursor.`);
   console.log('  2. In Agent chat: describe a broken Universal Link / App Link (or say "use deep-link-validator").');
   console.log("  3. Run infrastructure checks:");
-  console.log("     npx deep-link-doctor diagnose <domain> --path /your/path --json");
+  console.log("     npx deeplink-doctor-cli diagnose <domain> --path /your/path --json");
   console.log("  4. Optional: scan this repo for native linking config:");
   console.log("     node .cursor/skills/deep-link-validator/scripts/app-scan.mjs --path /your/path");
   console.log("\nHosted API is optional — set DEEPLINK_DOCTOR_API_URL only if you deploy Deep Link Doctor yourself.");
@@ -86,7 +86,7 @@ export async function runUpdate(argv: string[]): Promise<number> {
   const skillDir = join(cwd, ".cursor/skills/deep-link-validator");
   const existing = readManifest(skillDir);
   if (!existing) {
-    console.error("No installation manifest found. Run: npx deep-link-doctor install");
+    console.error("No installation manifest found. Run: npx deeplink-doctor-cli install");
     return 2;
   }
 

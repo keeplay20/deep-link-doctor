@@ -15,21 +15,21 @@ export function runVersion(argv: string[]): number {
   }
 
   const pkg = readPkgVersion();
-  console.log(`deep-link-doctor CLI package version: ${pkg}`);
+  console.log(`deeplink-doctor-cli package version: ${pkg}`);
 
   const probe = probeProject(cwd, true);
   if (!probe.ok) return 0;
 
   const manifest = readManifest(join(cwd, ".cursor/skills/deep-link-validator"));
   if (!manifest) {
-    console.log("Installed skill: not found (run: npx deep-link-doctor install)");
+    console.log("Installed skill: not found (run: npx deeplink-doctor-cli install)");
     return 0;
   }
 
   console.log(`Installed skill version: ${manifest.skillVersion} (package ${manifest.packageVersion})`);
   console.log(`Installed at: ${manifest.installedAt}`);
   if (manifest.packageVersion !== pkg) {
-    console.log(`Update available: run npx deep-link-doctor update`);
+    console.log(`Update available: run npx deeplink-doctor-cli update`);
   }
   return 0;
 }

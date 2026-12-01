@@ -1,13 +1,14 @@
 {
-  "name": "deep-link-doctor",
+  "name": "deeplink-doctor-cli",
   "version": "0.2.0",
   "description": "Install the deep-link-validator Cursor skill and run mobile deep link diagnostics from the CLI",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "deep-link-doctor": "./dist/src/cli.js"
+    "deeplink-doctor-cli": "./bin/deeplink-doctor-cli.js"
   },
   "files": [
+    "bin",
     "dist",
     "skill",
     "README.md"
