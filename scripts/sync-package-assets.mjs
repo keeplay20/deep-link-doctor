@@ -85,7 +85,39 @@ function diffFingerprints(a, b) {
   return drift;
 }
 
+const LICENSE_SRC = join(ROOT, "LICENSE");
+const LICENSE_DST = join(PKG, "LICENSE");
+
+function syncLicense() {
+  if (!existsSync(LICENSE_SRC)) {
+    console.error(`Missing LICENSE at ${LICENSE_SRC}`);
+    return false;
+  }
+  cpSync(LICENSE_SRC, LICENSE_DST);
+  console.log(`[synced] LICENSE -> ${relative(ROOT, LICENSE_DST)}`);
+  return true;
+}
+
+function checkLicense() {
+  if (!existsSync(LICENSE_SRC)) {
+    console.error(`Missing LICENSE at ${LICENSE_SRC}`);
+    return false;
+  }
+  if (!existsSync(LICENSE_DST) || shaFile(LICENSE_SRC) !== shaFile(LICENSE_DST)) {
+    console.error("[drift] LICENSE: out of sync. Run: npm run sync:package");
+    return false;
+  }
+  console.log("[ok] LICENSE");
+  return true;
+}
+
 let exitCode = 0;
+if (CHECK) {
+  if (!checkLicense()) exitCode = 1;
+} else if (!syncLicense()) {
+  exitCode = 1;
+}
+
 for (const spec of SYNC) {
   if (!existsSync(spec.from)) {
     console.error(`Missing source for ${spec.label}: ${spec.from}`);
