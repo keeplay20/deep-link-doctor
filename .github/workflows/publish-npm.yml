@@ -1,0 +1,40 @@
+# Publish deeplink-doctor-cli to npm with provenance (verified link to this repo).
+# Prerequisites: docs/PUBLISHING.md (2FA, trusted publisher or NPM_TOKEN, version bump).
+name: Publish npm
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm run sync:package
+      - run: npm run sync:package:check
+      - run: npm run build:package
+      - run: npm run test:package
+      - run: npm pack --dry-run -w deeplink-doctor-cli
+
+      - name: Publish with provenance
+        run: npm publish -w deeplink-doctor-cli --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

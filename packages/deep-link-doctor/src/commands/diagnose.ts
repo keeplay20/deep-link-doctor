@@ -1,6 +1,27 @@
+import { ZodError } from "zod";
 import { diagnose } from "../../engine/index.js";
 
 const icon = { pass: "✔", fail: "✖", warn: "!", info: "i" } as const;
+
+const USAGE =
+  "Usage: deeplink-doctor-cli diagnose <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json] [--exit-nonzero-on-fail] [--allow-private]";
+
+function printDiagnoseError(e: unknown, json: boolean): void {
+  if (e instanceof ZodError) {
+    const issues = e.issues.map((i) => ({ path: i.path.map(String), message: i.message }));
+    if (json) console.log(JSON.stringify({ error: "Invalid input", issues }, null, 2));
+    else {
+      for (const issue of issues) {
+        const where = issue.path.length ? ` (${issue.path.join(".")})` : "";
+        console.error(`Invalid input${where}: ${issue.message}`);
+      }
+    }
+    return;
+  }
+  const msg = e instanceof Error ? e.message : String(e);
+  if (json) console.log(JSON.stringify({ error: msg }));
+  else console.error(msg);
+}
 
 export async function runDiagnose(argv: string[]): Promise<number> {
   const get = (k: string) => {
@@ -11,9 +32,7 @@ export async function runDiagnose(argv: string[]): Promise<number> {
 
   const domain = argv.find((a) => !a.startsWith("--") && argv[argv.indexOf(a) - 1]?.startsWith("--") !== true);
   if (!domain) {
-    console.error(
-      "Usage: deeplink-doctor-cli diagnose <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json] [--exit-nonzero-on-fail]",
-    );
+    console.error(USAGE);
     return 2;
   }
 
@@ -43,7 +62,7 @@ export async function runDiagnose(argv: string[]): Promise<number> {
 
     return exitOnFail && report.summary.fail > 0 ? 1 : 0;
   } catch (e) {
-    console.error(e instanceof Error ? e.message : String(e));
+    printDiagnoseError(e, argv.includes("--json"));
     return 2;
   }
 }

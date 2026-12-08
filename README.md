@@ -1,5 +1,9 @@
 # Deep Link Doctor
 
+[![npm version](https://img.shields.io/npm/v/deeplink-doctor-cli.svg)](https://www.npmjs.com/package/deeplink-doctor-cli)
+[![npm downloads](https://img.shields.io/npm/dm/deeplink-doctor-cli.svg)](https://www.npmjs.com/package/deeplink-doctor-cli)
+[![license](https://img.shields.io/npm/l/deeplink-doctor-cli.svg)](https://github.com/keeplay20/deep-link-doctor/blob/main/LICENSE)
+
 Open-source diagnostics for iOS Universal Links and Android App Links. Explains *why* links fail and how to fix them.
 
 ## Run
@@ -15,7 +19,7 @@ Deploy to Vercel by importing the repo. No database required.
 
 ## Install for mobile teams (npm)
 
-Published on npm as **[`deeplink-doctor-cli`](https://www.npmjs.com/package/deeplink-doctor-cli)** (v0.2.1). Use this in **your app repo**, not in this monorepo root.
+Published on npm as **[`deeplink-doctor-cli`](https://www.npmjs.com/package/deeplink-doctor-cli)** (v0.2.3). Use this in **your app repo**, not in this monorepo root.
 
 ```bash
 cd your-mobile-app

@@ -1,8 +1,24 @@
 {
   "name": "deeplink-doctor-cli",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "Install the deep-link-validator Cursor skill and run mobile deep link diagnostics from the CLI",
+  "author": "Mandar Vyas <mandar.vyas20@gmail.com>",
   "license": "MIT",
+  "keywords": [
+    "deep-link",
+    "universal-links",
+    "aasa",
+    "assetlinks",
+    "react-native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keeplay20/deep-link-doctor.git"
+  },
+  "homepage": "https://github.com/keeplay20/deep-link-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/keeplay20/deep-link-doctor/issues"
+  },
   "type": "module",
   "bin": {
     "deeplink-doctor-cli": "bin/deeplink-doctor-cli.js"
@@ -11,6 +27,7 @@
     "bin",
     "dist",
     "skill",
+    "LICENSE",
     "README.md"
   ],
   "engines": {
@@ -19,6 +36,7 @@
   "scripts": {
     "prebuild": "node ../../scripts/sync-package-assets.mjs",
     "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build && npm test",
     "pretest": "node ../../scripts/sync-package-assets.mjs",
     "test": "vitest run",
     "diagnose": "node run-diagnose.mjs",

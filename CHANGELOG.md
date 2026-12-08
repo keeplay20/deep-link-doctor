@@ -2,6 +2,23 @@
 
 All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-link-validator** skill.
 
+## [0.2.3] - 2026-12-08
+
+### Changed
+
+- Ship **MIT `LICENSE`** in the npm tarball; sync from repo root via `npm run sync:package`
+- **README** on npm: consumer-focused docs (sample output, flags, exit codes, GitHub links)
+- **GitHub Actions** `publish-npm.yml` with `npm publish --provenance`; [PUBLISHING.md](docs/PUBLISHING.md) covers 2FA and trusted publisher setup
+- npm **badges** (version, downloads, license) on root and package README
+- **`prepublishOnly`**: build + test before npm publish
+- **CLI validation errors**: stable `{ error, issues }` JSON with `--json` (exit 2); human-readable stderr without `--json`
+
+## [0.2.2] - 2026-12-08
+
+### Changed
+
+- npm `package.json`: `author`, `repository`, `homepage`, `bugs`, and `keywords` for discoverability
+
 ## [0.2.1] - 2026-12-01
 
 ### Added
@@ -30,5 +47,7 @@ All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-li
 - Same diagnostic engine as Deep Link Doctor web app (`src/engine`)
 - No bundled public API URL; optional self-hosted Next.js app
 
+[0.2.3]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.3
+[0.2.2]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.2
 [0.2.1]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.1
 [0.2.0]: https://www.npmjs.com/package/deeplink-doctor-cli/v/0.2.0

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { runDiagnose } from "../src/commands/diagnose.ts";
 
 describe("runDiagnose", () => {
@@ -9,5 +9,19 @@ describe("runDiagnose", () => {
 
   it("returns 2 for missing domain", async () => {
     expect(await runDiagnose(["--json"])).toBe(2);
+  });
+
+  it("returns stable JSON for validation errors", async () => {
+    const logs: string[] = [];
+    const spy = vi.spyOn(console, "log").mockImplementation((s) => {
+      logs.push(String(s));
+    });
+    expect(await runDiagnose(["not a valid domain", "--json"])).toBe(2);
+    spy.mockRestore();
+    const body = JSON.parse(logs[0]!);
+    expect(body).toEqual({
+      error: "Invalid input",
+      issues: [{ path: ["domain"], message: "Enter a valid domain such as example.com" }],
+    });
   });
 });
