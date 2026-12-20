@@ -26,7 +26,7 @@ Open the project in **Cursor**. The skill loads automatically from `.cursor/skil
 
 ```bash
 # Infra only (domain + optional path)
-npx deeplink-doctor-cli diagnose www.example.com --json
+npx deeplink-doctor-cli diagnose --from-project --json
 
 # With campaign URL or path
 npx deeplink-doctor-cli diagnose www.example.com \

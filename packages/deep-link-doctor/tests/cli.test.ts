@@ -1,5 +1,9 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { runDiagnose } from "../src/commands/diagnose.ts";
+
+const expoFixture = join(dirname(fileURLToPath(import.meta.url)), "fixtures/expo-app");
 
 describe("runDiagnose", () => {
   it("returns JSON and exit 0 for completed scan with fails", async () => {
@@ -9,6 +13,11 @@ describe("runDiagnose", () => {
 
   it("returns 2 for missing domain", async () => {
     expect(await runDiagnose(["--json"])).toBe(2);
+  });
+
+  it("diagnoses from project with --from-project", async () => {
+    const code = await runDiagnose(["--from-project", "--cwd", expoFixture, "--json"]);
+    expect(code).toBe(0);
   });
 
   it("returns stable JSON for validation errors", async () => {

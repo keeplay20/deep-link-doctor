@@ -27,7 +27,7 @@ From your **mobile app** repository:
 
 ```bash
 npx deeplink-doctor-cli install
-npx deeplink-doctor-cli diagnose links.example.com --path /offer --json
+npx deeplink-doctor-cli diagnose --from-project --path /offer --json
 ```
 
 Install copies `.cursor/skills/deep-link-validator/` so Cursor Agent can run the full investigation workflow (server + your RN/Expo source). Commit that folder for your team.
@@ -87,12 +87,14 @@ npx deeplink-doctor-cli diagnose links.example.com --json | jq '.results[] | sel
 ## `diagnose` options
 
 ```text
-deeplink-doctor-cli diagnose <domain> [options]
+deeplink-doctor-cli diagnose [--from-project] [<domain>] [options]
 ```
 
 | Flag | Description |
 |------|-------------|
-| `<domain>` | Associated host, e.g. `links.example.com` or `https://links.example.com` |
+| `--from-project` | Read domain, iOS/Android IDs from this repo (Expo `app.json` / `app.config.*`, `eas.json`; bare RN entitlements & `AndroidManifest.xml`). No `<domain>` required. |
+| `--cwd <dir>` | Project root for `--from-project` (default: current directory) |
+| `<domain>` | Associated host, e.g. `links.example.com` (optional with `--from-project`; overrides detected host) |
 | `--ios TEAMID.bundle` | iOS App ID — verify listing and path rules |
 | `--package com.app` | Android application ID |
 | `--sha256 FP` | SHA-256 cert fingerprint (repeatable); Play **app signing** key |

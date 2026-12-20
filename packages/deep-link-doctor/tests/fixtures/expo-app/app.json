@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "fixture",
+    "scheme": "fixtureapp",
+    "ios": {
+      "bundleIdentifier": "com.fixture.app",
+      "associatedDomains": ["applinks:links.fixture.test"]
+    },
+    "android": {
+      "package": "com.fixture.app",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "links.fixture.test", "pathPrefix": "/offer" }]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.bare.fixture">
+  <application>
+    <activity android:name=".MainActivity">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="https" android:host="bare.fixture.test" android:pathPrefix="/p" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
