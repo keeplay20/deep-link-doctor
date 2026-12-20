@@ -2,7 +2,7 @@
 
 ## Shipped on npm
 
-- **[deeplink-doctor-cli@0.2.3](https://www.npmjs.com/package/deeplink-doctor-cli)** — `install | update | version | diagnose`
+- **[deeplink-doctor-cli@0.2.4](https://www.npmjs.com/package/deeplink-doctor-cli)** — `install | update | version | diagnose` (incl. `diagnose --from-project`)
 - Sync from `src/engine` + `.cursor/skills/deep-link-validator` (`npm run sync:package`)
 - Post-publish smoke: real Expo app install + `diagnose` — **verified**
 

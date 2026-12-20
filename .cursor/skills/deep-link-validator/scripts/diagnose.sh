@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 usage() {
-  echo "Usage: diagnose.sh <domain> [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json]" >&2
+  echo "Usage: diagnose.sh [--from-project] [<domain>] [--cwd DIR] [--ios TEAMID.bundle] [--package com.app] [--sha256 FP]... [--path URL-or-path]... [--json]" >&2
   echo "Uses: npx deeplink-doctor-cli diagnose (or DEEPLINK_DOCTOR_API_URL for hosted API)" >&2
   exit 2
 }

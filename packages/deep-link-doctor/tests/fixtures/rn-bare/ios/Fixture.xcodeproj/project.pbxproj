@@ -1,0 +1,5 @@
+// !$*UTF8*$!
+{
+	DEVELOPMENT_TEAM = Z9X8Y7W6V5;
+	PRODUCT_BUNDLE_IDENTIFIER = com.bare.fixture;
+}

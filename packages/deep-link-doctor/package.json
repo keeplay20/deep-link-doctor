@@ -1,6 +1,6 @@
 {
   "name": "deeplink-doctor-cli",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Install the deep-link-validator Cursor skill and run mobile deep link diagnostics from the CLI",
   "author": "Mandar Vyas <mandar.vyas20@gmail.com>",
   "license": "MIT",

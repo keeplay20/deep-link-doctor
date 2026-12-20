@@ -44,6 +44,10 @@ Copy this checklist and track progress:
 **Preferred (npm CLI — no repo clone):**
 
 ```bash
+# From the mobile app repo (reads app.json / entitlements / AndroidManifest)
+npx deeplink-doctor-cli diagnose --from-project --path /product/1 --json
+
+# Or pass host and IDs explicitly:
 npx deeplink-doctor-cli diagnose <domain> \
   --ios TEAMID.com.example.app \
   --package com.example.app \
@@ -55,7 +59,7 @@ npx deeplink-doctor-cli diagnose <domain> \
 **Shortcut** (same CLI, installed with the skill):
 
 ```bash
-.cursor/skills/deep-link-validator/scripts/diagnose.sh <domain> --path /product/1 --json
+.cursor/skills/deep-link-validator/scripts/diagnose.sh --from-project --path /product/1 --json
 ```
 
 Install the skill once: `npx deeplink-doctor-cli install`.

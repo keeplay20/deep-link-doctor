@@ -2,6 +2,12 @@
 
 All notable consumer-facing changes to **deeplink-doctor-cli** and the **deep-link-validator** skill.
 
+## [0.2.4] - 2026-12-20
+
+### Added
+
+- **`diagnose --from-project`** — reads associated host, iOS bundle + team (when present), and Android package from Expo (`app.json`, `app.config.*`, `eas.json`) or bare RN (`*.entitlements`, `AndroidManifest.xml`, `ios/*.pbxproj`). Optional `--cwd` for monorepos. Explicit `<domain>` / `--ios` / `--package` / `--sha256` override detected values.
+
 ## [0.2.3] - 2026-12-08
 
 ### Changed
